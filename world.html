@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Crazy Little World | For My Bestie ♡</title>
+  <meta name="description" content="All the hilarious, fun, unforgettable moments we share." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-single">
+  <!-- Ambient Floating Sparkles -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Main Standalone Page Container -->
+  <main class="page-container">
+    
+    <!-- OUR CRAZY LITTLE WORLD CARD -->
+    <div class="ui-card card-world page-card">
+      <div class="sparkle-star sp-world-left">✦</div>
+      
+      <div class="world-header">
+        <h2 class="script-heading-large">Our Crazy Little World <span class="laugh-emoji">😂</span></h2>
+      </div>
+
+      <div class="world-content-layout">
+        <!-- Left: Memory & Chat Capsules -->
+        <div class="chat-capsules-list">
+          <div class="capsule-item" data-capsule="time">
+            <span class="capsule-icon">🕒</span>
+            <span class="capsule-text">Remember that time when... 😂</span>
+          </div>
+
+          <div class="capsule-item" data-capsule="same">
+            <span class="capsule-icon">💬</span>
+            <span class="capsule-text">We always say the same things! 🤩</span>
+          </div>
+
+          <div class="capsule-item" data-capsule="talks">
+            <span class="capsule-icon">🧋</span>
+            <span class="capsule-text">Our random late night talks 🌙</span>
+          </div>
+
+          <div class="capsule-item" data-capsule="food">
+            <span class="capsule-icon">🍕</span>
+            <span class="capsule-text">And our foodie adventures! 🍕😋</span>
+          </div>
+
+          <div class="world-handwritten-note">
+            <span class="botanical-mini-stem">🌱</span>
+            <p class="note-quote">These are the moments<br />I'll never forget! ♡</p>
+          </div>
+        </div>
+
+        <!-- Right: Taped Scrapbook Polaroids -->
+        <div class="scrapbook-polaroids-cluster">
+          <!-- Top Photo -->
+          <div class="scrapbook-polaroid photo-top">
+            <div class="washi-tape tape-tan top-tape"></div>
+            <div class="photo-inner">
+              <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80" alt="Funny peace selfie with bestie" />
+            </div>
+          </div>
+
+          <!-- Middle Photo -->
+          <div class="scrapbook-polaroid photo-mid">
+            <div class="washi-tape tape-purple mid-tape"></div>
+            <div class="photo-inner">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Laughing candid moment" />
+            </div>
+          </div>
+
+          <!-- Bottom Photo -->
+          <div class="scrapbook-polaroid photo-bottom">
+            <div class="washi-tape tape-tan bottom-tape"></div>
+            <div class="photo-inner">
+              <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80" alt="Heart silhouette bestie sunset" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storybook Bottom Navigation -->
+      <div class="page-pagination">
+        <a href="song.html" class="btn-pagination prev">
+          <span class="arrow-icon">←</span>
+          <span>Our Song</span>
+        </a>
+        <a href="surprise.html" class="btn-pagination next">
+          <span>A Special Surprise! ✨</span>
+          <span class="arrow-icon">→</span>
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Interactive Lightbox Modal for Polaroids -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close Preview">&times;</button>
+      <div class="lightbox-polaroid">
+        <img src="" alt="Enlarged Memory Photo" id="lightboxImg" />
+        <p class="lightbox-caption" id="lightboxCaption">Our favorite memory ♡</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast-message" id="toastMessage">✨ Memories to last a lifetime! ♡</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

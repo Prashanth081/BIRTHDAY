@@ -1,0 +1,981 @@
+.page-birthday-fall {
+  background: var(--bg-gradient);
+  overflow: hidden;
+}
+
+.birthday-stage {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5vh 5vw;
+  gap: 2vw;
+}
+
+.birthday-message {
+  position: relative;
+  width: min(520px, 46vw);
+  padding: 46px 52px 42px;
+  z-index: 2;
+}
+
+.heart-tree {
+  position: relative;
+  width: min(560px, 48vw);
+  height: min(720px, 90vh);
+  flex: 0 0 min(560px, 48vw);
+  align-self: center;
+  transform: translateX(clamp(16px, 3.5vw, 48px));
+  z-index: 1;
+}
+
+.tree-structure { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; }
+.tree-trunk, .tree-branch { fill: none; stroke: #392b38; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13; stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: treeDraw 2.4s 1.4s ease-out forwards; }
+.tree-branch { stroke-width: 8; animation-delay: 1.8s; }
+.tree-branch.twig { stroke-width: 5; animation-delay: 2.1s; }
+
+.heart-bloom,
+.falling-hearts {
+  position: absolute;
+  inset: 0;
+}
+
+.heart-bloom { z-index: 1; }
+.falling-hearts { position: fixed; z-index: 3; pointer-events: none; overflow: hidden; }
+
+.heart-bloom span,
+.falling-hearts span {
+  position: absolute;
+  color: #f05d7c;
+  font-family: Georgia, serif;
+  font-size: var(--size, 1.4rem);
+  text-shadow: 0 3px 10px rgba(240, 93, 124, 0.32);
+  opacity: 0;
+}
+
+.heart-bloom span { left: var(--x); top: var(--y); animation: heartBloom 0.7s var(--delay) ease-out forwards; }
+.falling-hearts span { top: var(--fall-y); left: var(--fall-x); animation: heartFall var(--fall-duration) var(--fall-delay) ease-in infinite; }
+
+
+.birthday-kicker {
+  color: var(--purple-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  animation: messageReveal 0.7s 2.2s ease-out forwards;
+}
+
+.falling-wish {
+  margin: 12px 0 28px;
+  color: #25232b;
+  font-family: var(--font-sans);
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.78;
+  font-weight: 700;
+  letter-spacing: 0;
+  -webkit-text-stroke: clamp(2px, 0.35vw, 4px) #25232b;
+  paint-order: stroke fill;
+  text-align: right;
+}
+
+.wish-word {
+  display: block;
+  white-space: nowrap;
+}
+
+.wish-word-second {
+  margin-left: 0.18em;
+}
+
+.wish-word-tamil {
+  margin-top: 0.08em;
+  margin-left: 0.28em;
+  font-family: 'Baloo Thambi 2', 'Kavivanar', 'Arima', var(--font-sans), sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 0.88;
+}
+
+.wish-word:first-child .wish-letter { color: #fffdf9; }
+.wish-word-second .wish-letter { color: #f05d7c; }
+
+.wish-word-tamil .wish-letter.tamil-letter {
+  color: #f05d7c;
+  font-family: 'Baloo Thambi 2', 'Kavivanar', 'Arima', var(--font-sans), sans-serif;
+  font-weight: 800;
+  -webkit-text-stroke: clamp(2px, 0.35vw, 4px) #25232b;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 16px rgba(240, 93, 124, 0.45);
+  display: inline-block;
+}
+
+.wish-word-tamil .tamil-sparkle {
+  font-size: 0.75em;
+  vertical-align: middle;
+  margin-left: 0.15em;
+  -webkit-text-stroke: 0;
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-120vh) rotate(18deg);
+  animation: letterDrop 1.15s 2.25s cubic-bezier(0.22, 1.35, 0.45, 1) forwards,
+             heartPulseGlow 1.8s 3.5s ease-in-out infinite alternate;
+}
+
+.wish-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-120vh) rotate(18deg);
+  animation: letterDrop 1.15s cubic-bezier(0.22, 1.35, 0.45, 1) forwards;
+}
+
+.tamil-1 { animation-delay: 1.95s; }
+.tamil-2 { animation-delay: 2.1s; }
+
+@keyframes heartPulseGlow {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.18) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ================= UNIQUE LUXURY BIRTHDAY PARTY HAT ================= */
+.birthday-cap {
+  position: absolute;
+  top: 106px;
+  left: clamp(265px, 36vw, 440px);
+  z-index: 10;
+  width: clamp(52px, 5.5vw, 78px);
+  height: clamp(66px, 7.5vw, 98px);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  cursor: pointer;
+  animation: capDrop 1.25s 1.9s cubic-bezier(0.22, 1.35, 0.45, 1) forwards,
+             hatGentleSway 4.5s 3.2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 20px rgba(232, 82, 120, 0.35));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.birthday-cap:hover {
+  transform: rotate(26deg) scale(1.12);
+  filter: drop-shadow(0 12px 28px rgba(232, 82, 120, 0.55));
+}
+
+/* 3D Cone Body with Holographic Diagonal Swirls */
+.cap-cone-body {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 86%, 0% 86%);
+  background: linear-gradient(135deg, #e84c74 0%, #ff7597 22%, #a855f7 55%, #ec4899 78%, #f59e0b 100%);
+  border: 3.5px solid #23192d;
+  border-bottom: none;
+  overflow: hidden;
+  box-shadow: inset -6px 0 14px rgba(0, 0, 0, 0.28), inset 6px 0 12px rgba(255, 255, 255, 0.35);
+}
+
+.cap-stripes-pattern {
+  position: absolute;
+  inset: -20%;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 7px,
+    rgba(255, 255, 255, 0.42) 7px,
+    rgba(255, 255, 255, 0.42) 13px,
+    transparent 13px,
+    transparent 20px,
+    rgba(254, 240, 138, 0.5) 20px,
+    rgba(254, 240, 138, 0.5) 25px
+  );
+  animation: hatStripeShimmer 6s linear infinite;
+}
+
+/* Golden Star Constellations */
+.cap-sparkle-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cap-star {
+  position: absolute;
+  color: #fff6a9;
+  font-size: clamp(8px, 0.9vw, 13px);
+  text-shadow: 0 0 8px rgba(255, 235, 100, 0.9), 0 0 14px rgba(255, 180, 0, 0.6);
+  animation: starTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+.cap-star.s-1 { top: 22%; left: 45%; animation-delay: 0.1s; font-size: 10px; }
+.cap-star.s-2 { top: 40%; left: 24%; animation-delay: 0.7s; font-size: 13px; color: #ffeb3b; }
+.cap-star.s-3 { top: 46%; left: 62%; animation-delay: 1.3s; font-size: 11px; }
+.cap-star.s-4 { top: 64%; left: 36%; animation-delay: 0.4s; font-size: 9px; color: #ffffff; }
+.cap-star.s-5 { top: 68%; left: 74%; animation-delay: 1.8s; font-size: 12px; color: #ffd166; }
+
+/* Glossy 3D Highlight Sweep */
+.cap-gloss-highlight {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-15deg);
+  pointer-events: none;
+}
+
+/* Fluffy Glowing Pom-Pom on Top */
+.cap-pompom {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(16px, 1.8vw, 22px);
+  height: clamp(16px, 1.8vw, 22px);
+  z-index: 12;
+}
+
+.pompom-halo {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 220, 100, 0.8) 0%, rgba(255, 110, 160, 0.3) 55%, transparent 75%);
+  animation: pompomHaloPulse 2s ease-in-out infinite alternate;
+}
+
+.pompom-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffde7 0%, #fcd34d 40%, #f59e0b 75%, #b45309 100%);
+  border: 2.5px solid #23192d;
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.9);
+}
+
+.pompom-sparkle {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 11px;
+  animation: starTwinkle 1.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Ornate Golden Scalloped Brim & Gemstones */
+.cap-brim {
+  position: absolute;
+  bottom: 6px;
+  left: -8%;
+  right: -8%;
+  height: clamp(12px, 1.4vw, 17px);
+  z-index: 11;
+}
+
+.brim-scallop-lace {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffe082 0%, #d4af37 50%, #aa820a 100%);
+  border: 2.8px solid #23192d;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.brim-gems-row {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 4px;
+}
+
+.brim-gem {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #23192d;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.brim-gem.g-1 { background: #ff2a6d; animation: gemGlint 2s 0.2s infinite alternate; }
+.brim-gem.g-2 { background: #05d9e8; animation: gemGlint 2s 0.6s infinite alternate; }
+.brim-gem.g-3 { background: #ffffff; animation: gemGlint 2s 1.0s infinite alternate; }
+.brim-gem.g-4 { background: #9d4edd; animation: gemGlint 2s 1.4s infinite alternate; }
+.brim-gem.g-5 { background: #00ff87; animation: gemGlint 2s 1.8s infinite alternate; }
+
+/* Flowing Satin Ribbon Streamers */
+.cap-streamers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.streamer {
+  position: absolute;
+  top: 4px;
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+  transform-origin: top center;
+}
+
+.streamer.st-1 {
+  left: 12%;
+  background: linear-gradient(to bottom, #d4af37, #f472b6);
+  animation: streamerSway 3s ease-in-out infinite alternate;
+}
+
+.streamer.st-2 {
+  right: 14%;
+  background: linear-gradient(to bottom, #a855f7, #38bdf8);
+  animation: streamerSway 2.6s 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes hatStripeShimmer {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+@keyframes starTwinkle {
+  0% { transform: scale(0.7) rotate(0deg); opacity: 0.6; }
+  100% { transform: scale(1.25) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 6px #fff); }
+}
+
+@keyframes pompomHaloPulse {
+  0% { transform: scale(0.85); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 0.95; }
+}
+
+@keyframes gemGlint {
+  0% { filter: brightness(0.8); }
+  100% { filter: brightness(1.6) drop-shadow(0 0 4px currentColor); }
+}
+
+@keyframes streamerSway {
+  0% { transform: rotate(-14deg) skewX(-10deg); }
+  100% { transform: rotate(18deg) skewX(12deg); }
+}
+
+@keyframes hatGentleSway {
+  0% { transform: rotate(20deg); }
+  50% { transform: rotate(25deg) translateY(-2px); }
+  100% { transform: rotate(19deg); }
+}
+
+/* ================= BASE CELEBRATION BUTTON ================= */
+.birthday-celebrate-action {
+  margin-top: 32px;
+  opacity: 0;
+  animation: messageReveal 0.85s 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: flex;
+  align-items: center;
+}
+
+.btn-celebrate-page {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #e84c74 0%, #a855f7 50%, #f59e0b 100%);
+  background-size: 200% 200%;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 32px rgba(232, 76, 116, 0.4),
+              0 4px 14px rgba(168, 85, 247, 0.28),
+              inset 0 1px 2px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  animation: gradientShift 6s ease infinite, celebrateBtnPulse 2.8s 3.5s ease-in-out infinite;
+  z-index: 10;
+}
+
+.btn-celebrate-page .btn-party-icon {
+  font-size: 1.35rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-celebrate-page .btn-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-celebrate-page .btn-sparkle-trail {
+  font-size: 1.25rem;
+  animation: starTwinkle 1.8s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+.btn-celebrate-page .btn-ambient-glow {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Shiny Hover & Press Effects */
+.btn-celebrate-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.75s ease;
+}
+
+.btn-celebrate-page:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 18px 44px rgba(232, 76, 116, 0.55),
+              0 8px 22px rgba(168, 85, 247, 0.4),
+              inset 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.btn-celebrate-page:hover::before {
+  left: 150%;
+}
+
+.btn-celebrate-page:hover .btn-party-icon {
+  transform: scale(1.3) rotate(18deg);
+}
+
+.btn-celebrate-page:hover .btn-ambient-glow {
+  opacity: 1;
+}
+
+.btn-celebrate-page:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 6px 18px rgba(232, 76, 116, 0.4);
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes celebrateBtnPulse {
+  0%, 100% {
+    box-shadow: 0 12px 32px rgba(232, 76, 116, 0.4), 0 4px 14px rgba(168, 85, 247, 0.28);
+  }
+  50% {
+    box-shadow: 0 16px 42px rgba(232, 76, 116, 0.6), 0 6px 20px rgba(168, 85, 247, 0.45), 0 0 20px rgba(245, 158, 11, 0.4);
+  }
+}
+
+.letter-1 { animation-delay: 0.15s; }
+.letter-2 { animation-delay: 0.28s; }
+.letter-3 { animation-delay: 0.41s; }
+.letter-4 { animation-delay: 0.54s; }
+.letter-5 { animation-delay: 0.67s; }
+.letter-6 { animation-delay: 0.84s; }
+.letter-7 { animation-delay: 0.97s; }
+.letter-8 { animation-delay: 1.1s; }
+.letter-9 { animation-delay: 1.23s; }
+.letter-10 { animation-delay: 1.36s; }
+.letter-11 { animation-delay: 1.49s; }
+.letter-12 { animation-delay: 1.62s; }
+.letter-13 { animation-delay: 1.75s; }
+
+.birthday-note {
+  max-width: 490px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-body);
+  font-size: 1.05rem;
+  text-align: center;
+  opacity: 0;
+  animation: messageReveal 0.7s 2.35s ease-out forwards;
+}
+
+.birthday-confetti span {
+  position: absolute;
+  color: var(--gold-accent);
+  font-size: 2rem;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.birthday-confetti span:nth-child(1) { top: 14%; left: 75%; }
+.birthday-confetti span:nth-child(2) { top: 68%; left: 78%; animation-delay: 0.7s; }
+.birthday-confetti span:nth-child(3) { top: 26%; left: 91%; animation-delay: 1.3s; }
+.birthday-confetti span:nth-child(4) { top: 82%; left: 64%; animation-delay: 1.8s; }
+.birthday-confetti span:nth-child(5) { top: 42%; left: 84%; animation-delay: 2.2s; }
+
+@keyframes letterDrop {
+  0% { opacity: 0; transform: translateY(-120vh) rotate(18deg); }
+  68% { opacity: 1; transform: translateY(16px) rotate(-7deg); }
+  84% { transform: translateY(-8px) rotate(3deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes messageReveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes treeDraw {
+  from { stroke-dashoffset: 1200; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes heartBloom {
+  0% { opacity: 0; transform: translateY(18px) scale(0); }
+  70% { opacity: 1; transform: translateY(-5px) scale(1.18); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heartFall {
+  0% { opacity: 0; transform: translateY(-80px) rotate(0) scale(0.7); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(560px) rotate(240deg) scale(1.05); }
+}
+
+@keyframes capDrop {
+  0% { opacity: 0; transform: translate(-130vw, -80vh) rotate(-35deg) scale(0.5); }
+  68% { opacity: 1; transform: translate(18px, 10px) rotate(22deg) scale(1.08); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(22deg) scale(1); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-24px) rotate(18deg); }
+}
+
+@media (max-width: 600px) {
+  .birthday-stage { flex-direction: column; align-items: center; padding: 5vh 5vw 0; }
+  .birthday-message { width: min(760px, 94vw); padding: 42px 24px 34px; }
+  .heart-tree { align-self: center; width: min(560px, 94vw); flex-basis: 560px; height: 560px; }
+  .birthday-cap { top: 94px; left: 56%; }
+  .birthday-note { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-letter, .birthday-cap, .birthday-kicker, .birthday-note,
+  .heart-bloom span, .falling-hearts span {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .tree-trunk, .tree-branch { stroke-dashoffset: 0; }
+}
+
+/* Realistic Blue Morpho Butterflies */
+.realistic-butterfly {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 10px rgba(0, 180, 255, 0.75)) drop-shadow(0 0 18px rgba(0, 114, 255, 0.4));
+}
+
+.butterfly-body-3d {
+  position: relative;
+  width: 48px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 550px;
+  transform-style: preserve-3d;
+}
+
+.butterfly-wing-wrap {
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 36px;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+
+.morpho-wing-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.wing-left-wrap {
+  right: 50%;
+  transform-origin: 100% 50%;
+  animation: flapWingLeft var(--flap-speed, 0.18s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+.wing-right-wrap {
+  left: 50%;
+  transform-origin: 0% 50%;
+  transform: scaleX(-1);
+  animation: flapWingRight var(--flap-speed, 0.18s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+@keyframes flapWingLeft {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateY(74deg) rotateZ(-10deg); }
+}
+
+@keyframes flapWingRight {
+  0% { transform: scaleX(-1) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: scaleX(-1) rotateY(74deg) rotateZ(-10deg); }
+}
+
+.butterfly-center-body {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.butterfly-antennae {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 14px;
+  height: 11px;
+  transform: translateX(-50%);
+}
+
+.antenna-left, .antenna-right {
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 10px;
+  border-top: 1.2px solid #0f121d;
+  border-radius: 50% 50% 0 0;
+}
+
+.antenna-left {
+  left: 0;
+  border-left: 1.2px solid #0f121d;
+  transform: rotate(-25deg);
+}
+
+.antenna-right {
+  right: 0;
+  border-right: 1.2px solid #0f121d;
+  transform: rotate(25deg);
+}
+
+.butterfly-head {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #0d0f17;
+  box-shadow: 0 0 2px #000;
+}
+
+.butterfly-thorax {
+  width: 3.5px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #191c2b, #0a0b12);
+  margin-top: 1px;
+}
+
+.butterfly-abdomen {
+  width: 2.8px;
+  height: 13px;
+  border-radius: 2px 2px 3px 3px;
+  background: linear-gradient(to bottom, #0f111a, #040508);
+  margin-top: 1px;
+}
+
+/* 1. Cap Perching Butterfly (Flies from tree & lands permanently on hat) */
+.cap-butterfly-wrapper {
+  position: absolute;
+  top: 106px;
+  left: clamp(265px, 36vw, 440px);
+  width: clamp(48px, 5vw, 74px);
+  height: clamp(62px, 7vw, 94px);
+  pointer-events: none;
+  z-index: 12;
+}
+
+@media (max-width: 600px) {
+  .cap-butterfly-wrapper {
+    top: 94px;
+    left: 56%;
+  }
+}
+
+.cap-perching-butterfly {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  filter: drop-shadow(0 3px 12px rgba(0, 195, 255, 0.85)) drop-shadow(0 0 22px rgba(0, 114, 255, 0.5));
+  animation: capButterflyFlyFromTree 3.4s cubic-bezier(0.22, 1, 0.36, 1) 2.9s forwards,
+             capIdlePerchedBreathe 3.6s 6.3s ease-in-out infinite alternate;
+  opacity: 0;
+}
+
+.cap-perching-butterfly .wing-left-wrap {
+  animation: capFlightFlapLeft 0.17s 2.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) 20 alternate,
+             capPerchedBreatheLeft 3s 6.3s ease-in-out infinite alternate;
+}
+
+.cap-perching-butterfly .wing-right-wrap {
+  animation: capFlightFlapRight 0.17s 2.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) 20 alternate,
+             capPerchedBreatheRight 3s 6.3s ease-in-out infinite alternate;
+}
+
+@keyframes capButterflyFlyFromTree {
+  0% {
+    opacity: 0;
+    transform: translate(clamp(300px, 40vw, 580px), clamp(-10px, 4vh, 50px)) rotate(-22deg) scale(0.48);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(clamp(200px, 26vw, 380px), -60px) rotate(16deg) scale(0.68);
+  }
+  42% {
+    transform: translate(clamp(60px, 9vw, 140px), -120px) rotate(-16deg) scale(0.72);
+  }
+  75% {
+    transform: translate(15px, -45px) rotate(12deg) scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(8deg) scale(0.68);
+  }
+}
+
+@keyframes capIdlePerchedBreathe {
+  0% {
+    transform: translate(-50%, 0) rotate(8deg) scale(0.68);
+  }
+  100% {
+    transform: translate(-50%, -1.5px) rotate(6deg) scale(0.68);
+  }
+}
+
+@keyframes capFlightFlapLeft {
+  0% { transform: rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateY(74deg) rotateZ(-10deg); }
+}
+
+@keyframes capFlightFlapRight {
+  0% { transform: scaleX(-1) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: scaleX(-1) rotateY(74deg) rotateZ(-10deg); }
+}
+
+@keyframes capPerchedBreatheLeft {
+  0% { transform: rotateY(16deg) rotateZ(-2deg); }
+  50% { transform: rotateY(56deg) rotateZ(-7deg); }
+  100% { transform: rotateY(18deg) rotateZ(-2deg); }
+}
+
+@keyframes capPerchedBreatheRight {
+  0% { transform: scaleX(-1) rotateY(16deg) rotateZ(-2deg); }
+  50% { transform: scaleX(-1) rotateY(56deg) rotateZ(-7deg); }
+  100% { transform: scaleX(-1) rotateY(18deg) rotateZ(-2deg); }
+}
+
+/* 2. Three Roaming Butterflies (All generated from tree & roaming full page) */
+.roaming-butterfly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  z-index: 4;
+  opacity: 0;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.roam-path-1 {
+  animation-name: roamFlightTree1;
+  animation-duration: var(--fly-duration, 16s);
+  animation-delay: var(--fly-delay, 0.4s);
+}
+
+.roam-path-2 {
+  animation-name: roamFlightTree2;
+  animation-duration: var(--fly-duration, 19s);
+  animation-delay: var(--fly-delay, 3.2s);
+}
+
+.roam-path-3 {
+  animation-name: roamFlightTree3;
+  animation-duration: var(--fly-duration, 17s);
+  animation-delay: var(--fly-delay, 6.5s);
+}
+
+/* Roam 1: From tree upper canopy -> swoops across top & left message -> loops back */
+@keyframes roamFlightTree1 {
+  0% {
+    opacity: 0;
+    transform: translate(72vw, 32vh) rotate(-16deg) scale(0.45);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(66vw, 22vh) rotate(16deg) scale(var(--scale, 0.7));
+  }
+  25% {
+    transform: translate(35vw, 14vh) rotate(-18deg) scale(var(--scale, 0.7));
+  }
+  45% {
+    transform: translate(10vw, 40vh) rotate(22deg) scale(var(--scale, 0.7));
+  }
+  65% {
+    transform: translate(44vw, 68vh) rotate(-14deg) scale(var(--scale, 0.7));
+  }
+  85% {
+    transform: translate(84vw, 48vh) rotate(18deg) scale(var(--scale, 0.7));
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(72vw, 32vh) rotate(-16deg) scale(0.45);
+  }
+}
+
+/* Roam 2: From tree right branch -> sky ascent -> left bottom sweep -> tree */
+@keyframes roamFlightTree2 {
+  0% {
+    opacity: 0;
+    transform: translate(76vw, 26vh) rotate(18deg) scale(0.45);
+  }
+  7% {
+    opacity: 1;
+    transform: translate(82vw, 15vh) rotate(-14deg) scale(var(--scale, 0.76));
+  }
+  28% {
+    transform: translate(52vw, 8vh) rotate(20deg) scale(var(--scale, 0.76));
+  }
+  50% {
+    transform: translate(16vw, 25vh) rotate(-18deg) scale(var(--scale, 0.76));
+  }
+  72% {
+    transform: translate(25vw, 76vh) rotate(22deg) scale(var(--scale, 0.76));
+  }
+  90% {
+    transform: translate(68vw, 52vh) rotate(-12deg) scale(var(--scale, 0.76));
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(76vw, 26vh) rotate(18deg) scale(0.45);
+  }
+}
+
+/* Roam 3: From tree middle blossom -> sweeping figure-8 -> tree */
+@keyframes roamFlightTree3 {
+  0% {
+    opacity: 0;
+    transform: translate(68vw, 40vh) rotate(-10deg) scale(0.45);
+  }
+  6% {
+    opacity: 1;
+    transform: translate(58vw, 46vh) rotate(18deg) scale(var(--scale, 0.64));
+  }
+  26% {
+    transform: translate(22vw, 65vh) rotate(-22deg) scale(var(--scale, 0.64));
+  }
+  50% {
+    transform: translate(8vw, 18vh) rotate(24deg) scale(var(--scale, 0.64));
+  }
+  74% {
+    transform: translate(50vw, 30vh) rotate(-16deg) scale(var(--scale, 0.64));
+  }
+  92% {
+    transform: translate(82vw, 22vh) rotate(16deg) scale(var(--scale, 0.64));
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(68vw, 40vh) rotate(-10deg) scale(0.45);
+  }
+}
+
+/* Butterfly landing on last Tamil letter */
+.tamil-letter-butterfly-wrapper {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  top: 8px;
+  right: -22px;
+}
+
+.tamil-letter-butterfly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 12px rgba(139, 69, 19, 0.85)) drop-shadow(0 0 22px rgba(101, 50, 15, 0.5));
+  animation: tamilLetterButterflyFly 2.8s cubic-bezier(0.22, 1, 0.36, 1) 2.7s forwards,
+             tamilLetterButterflyIdle 3.2s 5.5s ease-in-out infinite alternate;
+  opacity: 0;
+}
+
+.tamil-letter-butterfly .wing-left-wrap {
+  animation: capFlightFlapLeft 0.17s 2.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) 16 alternate,
+             capPerchedBreatheLeft 2.8s 5.5s ease-in-out infinite alternate;
+}
+
+.tamil-letter-butterfly .wing-right-wrap {
+  animation: capFlightFlapRight 0.17s 2.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) 16 alternate,
+             capPerchedBreatheRight 2.8s 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes tamilLetterButterflyFly {
+  0% {
+    opacity: 0;
+    transform: translate(68vw, -20vh) rotate(-20deg) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.68);
+  }
+}
+
+@keyframes tamilLetterButterflyIdle {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.68);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg) scale(0.68);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(0.68);
+  }
+}

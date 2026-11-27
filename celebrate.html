@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Celebrate! | For My Bestie ♡</title>
+  <meta name="description" content="Magical birthday cake countdown, candle blowing, fireworks, and interactive cake cutting!" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="celebrate.css" />
+</head>
+
+<body class="page-celebrate-fiesta" id="celebrateBody">
+
+  <!-- Full-page Fireworks Canvas (behind everything) -->
+  <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+
+  <!-- Fairy String Lights -->
+  <div class="fairy-lights-bar" aria-hidden="true">
+    <div class="fairy-wire"></div>
+    <div class="fairy-bulb fb-1"></div><div class="fairy-bulb fb-2"></div>
+    <div class="fairy-bulb fb-3"></div><div class="fairy-bulb fb-4"></div>
+    <div class="fairy-bulb fb-5"></div><div class="fairy-bulb fb-6"></div>
+    <div class="fairy-bulb fb-7"></div><div class="fairy-bulb fb-8"></div>
+    <div class="fairy-bulb fb-9"></div><div class="fairy-bulb fb-10"></div>
+  </div>
+
+
+
+  <!-- Countdown Overlay (shows 5..4..3..2..1) -->
+  <div class="countdown-overlay" id="countdownOverlay">
+    <div class="countdown-glow"></div>
+    <div class="countdown-number" id="countdownNumber">5</div>
+    <p class="countdown-hint">Get ready to blow the candles...</p>
+  </div>
+
+  <!-- Blow Candles Announcement Banner -->
+  <div class="blow-announcement" id="blowAnnouncement">
+    <span class="blow-emoji">💨</span>
+    <span class="blow-text">Blow the Candles!</span>
+    <span class="blow-emoji">💨</span>
+  </div>
+
+  <!-- Main Scene -->
+  <main class="celebrate-scene" id="celebrateScene">
+
+    <!-- ♡ Title -->
+    <div class="scene-title-row">
+      <h1 class="scene-main-title">♡ Let's Celebrate ♡</h1>
+      <p class="scene-status-text" id="sceneStatus">Cake is ready! Candles glowing... 🎂</p>
+    </div>
+
+    <!-- THE CAKE STAGE -->
+    <div class="cake-world" id="cakeWorld">
+
+      <!-- Left Side Balloon + Firework Zone -->
+      <div class="side-decoration side-left" id="sideLeft">
+        <div class="side-balloon b-pink">🎈</div>
+        <div class="side-balloon b-purple delay-1">🎈</div>
+        <div class="side-balloon b-gold delay-2">🎈</div>
+        <canvas class="side-firework-canvas" id="leftFireworkCanvas" width="180" height="400"></canvas>
+      </div>
+
+      <!-- CENTER: Interactive Cake with Canvas Cutting -->
+      <div class="cake-center-stage">
+
+        <!-- Glowing ambient backdrop -->
+        <div class="cake-ambient-glow" id="cakeAmbientGlow"></div>
+
+        <!-- Candles Row -->
+        <div class="candles-assembly" id="candlesAssembly">
+          <div class="candle-unit cu-1">
+            <div class="c-flame" id="flame0"><span class="f-core"></span><span class="f-outer"></span></div>
+            <div class="c-smoke" id="smoke0"></div>
+            <div class="c-wick"></div>
+            <div class="c-body stripe-a"></div>
+          </div>
+          <div class="candle-unit cu-2">
+            <div class="c-flame" id="flame1"><span class="f-core"></span><span class="f-outer"></span></div>
+            <div class="c-smoke" id="smoke1"></div>
+            <div class="c-wick"></div>
+            <div class="c-body stripe-b"></div>
+          </div>
+          <div class="candle-unit cu-3 cu-center">
+            <div class="c-flame" id="flame2"><span class="f-core"></span><span class="f-outer"></span></div>
+            <div class="c-smoke" id="smoke2"></div>
+            <div class="c-wick"></div>
+            <div class="c-body stripe-a"></div>
+          </div>
+          <div class="candle-unit cu-4">
+            <div class="c-flame" id="flame3"><span class="f-core"></span><span class="f-outer"></span></div>
+            <div class="c-smoke" id="smoke3"></div>
+            <div class="c-wick"></div>
+            <div class="c-body stripe-b"></div>
+          </div>
+          <div class="candle-unit cu-5">
+            <div class="c-flame" id="flame4"><span class="f-core"></span><span class="f-outer"></span></div>
+            <div class="c-smoke" id="smoke4"></div>
+            <div class="c-wick"></div>
+            <div class="c-body stripe-a"></div>
+          </div>
+        </div>
+
+        <!-- THE INTERACTIVE CAKE (Canvas-based cutting) -->
+        <canvas id="cakeCanvas" class="cake-canvas" width="520" height="380"></canvas>
+
+        <!-- Draggable Knife Tool -->
+        <div class="knife-tool" id="knifeTool" title="Grab the knife and drag to cut the cake!">
+          <svg class="knife-svg" viewBox="0 0 90 220" xmlns="http://www.w3.org/2000/svg">
+            <!-- Handle -->
+            <rect x="30" y="130" width="30" height="80" rx="8" ry="8"
+              fill="url(#handleGrad)" stroke="#2d1b69" stroke-width="2"/>
+            <!-- Handle detail lines -->
+            <line x1="36" y1="148" x2="54" y2="148" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="36" y1="158" x2="54" y2="158" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="36" y1="168" x2="54" y2="168" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Guard -->
+            <rect x="22" y="120" width="46" height="14" rx="4" ry="4"
+              fill="#7c3aed" stroke="#2d1b69" stroke-width="1.5"/>
+            <!-- Ribbon on guard -->
+            <ellipse cx="45" cy="127" rx="8" ry="6" fill="#ec4899" opacity="0.8"/>
+            <!-- Blade -->
+            <path d="M 38 120 L 52 120 L 46 6 Z" fill="url(#bladeGrad)" stroke="#334155" stroke-width="1.2"/>
+            <!-- Blade shine -->
+            <path d="M 44 115 L 46 12 L 47 115 Z" fill="rgba(255,255,255,0.6)"/>
+            <defs>
+              <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#94a3b8"/>
+                <stop offset="30%" stop-color="#f1f5f9"/>
+                <stop offset="70%" stop-color="#cbd5e1"/>
+                <stop offset="100%" stop-color="#64748b"/>
+              </linearGradient>
+              <linearGradient id="handleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4c1d95"/>
+                <stop offset="50%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#4c1d95"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="knife-hint-label" id="knifeHintLabel">Grab me to cut! 🔪</div>
+        </div>
+
+        <!-- Realistic Cut Slice (shown after cut) -->
+        <div class="cake-cut-slice" id="cakeCutSlice">
+          <canvas id="sliceCanvas" width="70" height="280"></canvas>
+          <div class="slice-label">🍰 Yum!</div>
+        </div>
+
+      </div>
+
+      <!-- Right Side Balloon + Firework Zone -->
+      <div class="side-decoration side-right" id="sideRight">
+        <div class="side-balloon b-mint">🎈</div>
+        <div class="side-balloon b-pink delay-1">🎈</div>
+        <div class="side-balloon b-purple delay-2">🎈</div>
+        <canvas class="side-firework-canvas" id="rightFireworkCanvas" width="180" height="400"></canvas>
+      </div>
+
+    </div>
+
+    <!-- Bottom Celebration Message (shown after cut) -->
+    <div class="birthday-celebration-message" id="birthdayCelebMsg">
+      <div class="celeb-msg-inner">
+        <div class="celeb-msg-sparkle-row" aria-hidden="true">
+          <span class="cm-spark s1">✦</span>
+          <span class="cm-spark s2">★</span>
+          <span class="cm-spark s3">✦</span>
+        </div>
+        <h2 class="celeb-msg-script">Happy Birthday, Chaya! 🎂</h2>
+        <p class="celeb-msg-body">You make every moment beautiful. May your year be as sweet as this cake! ♡</p>
+        <div class="celeb-msg-hearts">💖</div>
+      </div>
+    </div>
+
+    <!-- Floating Music Notes (ambient decoration) -->
+    <div class="music-notes-layer" aria-hidden="true">
+      <span class="music-note mn-1">♪</span>
+      <span class="music-note mn-2">♫</span>
+      <span class="music-note mn-3">♩</span>
+      <span class="music-note mn-4">♬</span>
+      <span class="music-note mn-5">♪</span>
+      <span class="music-note mn-6">♫</span>
+    </div>
+
+    <!-- Sparkle Ring Ornaments -->
+    <div class="sparkle-ring sr-tl" aria-hidden="true"></div>
+    <div class="sparkle-ring sr-tr" aria-hidden="true"></div>
+    <div class="sparkle-ring sr-bl" aria-hidden="true"></div>
+
+    <!-- Decorative Bottom Ribbon -->
+    <div class="deco-ribbon-strip" aria-hidden="true">
+      <span>🎀</span><span>✦</span><span>♡</span><span>✦</span>
+      <span>🎂</span><span>✦</span><span>♡</span><span>✦</span>
+      <span>🎀</span><span>✦</span><span>♡</span><span>✦</span>
+      <span>🎂</span><span>✦</span><span>♡</span><span>✦</span>
+      <span>🎀</span>
+    </div>
+
+    <div class="why-special-wrap">
+      <a href="special.html" class="btn-why-special" id="btnWhySpecial">
+        <span class="btn-why-icon" aria-hidden="true">💜</span>
+        <span class="btn-why-text">Why You're Special to Me</span>
+        <span class="btn-why-sparkle" aria-hidden="true">✨</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast-message" id="toastMessage">🎉 Let's Celebrate!</div>
+
+  <!-- Confetti Layer -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+  <script src="celebrate.js"></script>
+</body>
+</html>
